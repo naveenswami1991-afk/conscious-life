@@ -1,5 +1,5 @@
 /* Conscious Life Tracker — offline support. Bump VERSION after you change index.html. */
-const VERSION = 'clt-v1';
+const VERSION = 'clt-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
