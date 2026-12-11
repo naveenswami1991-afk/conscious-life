@@ -117,7 +117,7 @@ nav a.on{color:var(--g);background:linear-gradient(135deg,color-mix(in srgb,var(
 .qtyv{font:700 11px var(--mono);color:var(--ink)}.ck.on .qtyv{color:var(--dark)}
 .expc{font:700 10px var(--mono);color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;padding:1px 5px;flex:none}
 .hx select,.hx .qn{min-height:34px!important;width:auto!important;flex:none}.hx .qn{width:84px!important}.hx .qu{width:90px!important;flex:none}
-@media(max-width:900px){#p3row{grid-template-columns:minmax(0,1fr)!important}}
+#hrcmCard .lb{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}@media(max-width:700px){#hrcmCard .lb{grid-template-columns:minmax(0,1fr)}}.insg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:10px}.insg .ins{margin-top:0}
 #warn{display:none;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--am2);font-size:14px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(3,auto)}}
 </style>
@@ -341,7 +341,7 @@ table.trk{border-collapse:separate;border-spacing:0;font-size:13px;width:max-con
       <div class="lg" id="aLg"><span><i style="background:var(--am)"></i>Morning routine</span><span><i style="background:var(--g)"></i>All habits</span><span><i style="background:var(--nt)"></i>Night routine</span></div></div>
     <div class="card" id="aSide"></div>
   </div>
-  <div class="grid2 chart-card" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)" id="p3row"><div class="card" id="hrcmCard"></div><div class="card" id="insCard"></div></div>
+  <div class="chart-card" id="p3row" style="display:grid;gap:16px"><div class="card" id="hrcmCard"></div><div class="card" id="insCard"></div></div>
   <div class="card chart-card" id="heatCard"><h3>Year at a glance</h3><p class="mute small" style="margin:2px 0 8px">Each square is one day; darker means more habits done.</p><div class="heat" id="heat"></div>
     <h3 style="margin-top:22px">Habit by month</h3><p class="mute small" style="margin:2px 0 8px">Darker means a stronger month. Tap a square to open that month.</p><div class="scroll"><div class="hm" id="hm"></div></div></div>
   <div class="card chart-card">
@@ -714,7 +714,7 @@ function computeInsights(){const hs=sorted(),out=[],days=[];for(let i=1;i<=365;i
   if(wk&&wk.r<.6)out.push(['🔧',`Sabse mushkil: <b>${esc(wk.h.name)}</b> ${pct(wk.r)}. Iska minimum version chhota karo${wk.h.core?'':', ya ise Experiment bana do'}.`,`${wk.t} din ke data par`]);
   return{N,out}}
 function renderP3Analysis(st,en){$('#hrcmCard').innerHTML=`<h3>Life Balance · HRCM</h3><p class="mute small" style="margin:2px 0 12px">Is period mein har pillar ki habits ka completion.</p>${lbHTML(hrcm(st,en))}${sorted().some(h=>!h.pillar)?`<p class="mute small" style="margin-top:10px">${sorted().filter(h=>!h.pillar).length} habits ka pillar abhi set nahi (Habits & routines tab).</p>`:''}`;
-  const I=computeInsights();$('#insCard').innerHTML=`<h3>Aapka data kya kehta hai</h3><p class="mute small" style="margin:2px 0 4px">AI nahi: aapke ticks pe seedha hisaab. Pichhle ${I.N} tracked din.</p>${I.N<30?`<div class="ins">Abhi ${I.N} din ka data hai. 30 din ke baad yahan aapke pattern dikhenge.</div>`:I.out.length?I.out.map(([e,t,n])=>`<div class="ins">${e} ${t}<small>${n}</small></div>`).join(''):'<div class="ins">Abhi koi bada pattern nahi mila. Data jitna badhega, utna saaf dikhega.</div>'}`}
+  const I=computeInsights();$('#insCard').innerHTML=`<h3>Aapka data kya kehta hai</h3><p class="mute small" style="margin:2px 0 4px">AI nahi: aapke ticks pe seedha hisaab. Pichhle ${I.N} tracked din.</p><div class="insg">${I.N<30?`<div class="ins">Abhi ${I.N} din ka data hai. 30 din ke baad yahan aapke pattern dikhenge.</div>`:I.out.length?I.out.map(([e,t,n])=>`<div class="ins">${e} ${t}<small>${n}</small></div>`).join(''):'<div class="ins">Abhi koi bada pattern nahi mila. Data jitna badhega, utna saaf dikhega.</div>'}</div>`}
 /* ---------- number habits ---------- */
 function openQty(id,d,el){const h=byId(id),v=numOf(id,d);S.panel=null;box.innerHTML=`<div class="dp-head"><div style="flex:1"><h2>${esc(h.emoji)} ${esc(h.name)}</h2><p class="mute small" style="margin:4px 0 0">${parse(d).getDate()} ${MN[parse(d).getMonth()]} · target ${h.qty} ${esc(h.unit)}</p></div><button class="x" data-close aria-label="Close">×</button></div>
   <div class="row" style="align-items:center"><button class="btn ico" id="qMinus" aria-label="Minus">−</button><input id="qVal" type="number" inputmode="decimal" min="0" step="any" value="${v||''}" style="width:120px;min-height:48px;border:1px solid var(--line2);border-radius:12px;background:var(--well);color:var(--ink);font:700 22px var(--mono);text-align:center"><button class="btn ico" id="qPlus" aria-label="Plus">+</button><span class="mute">${esc(h.unit)}</span></div>

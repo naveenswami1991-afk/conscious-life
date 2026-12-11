@@ -1,5 +1,5 @@
 /* Conscious Life Tracker — offline support. Bump VERSION after you change index.html. */
-const VERSION = 'clt-v6';
+const VERSION = 'clt-v7';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   if (/script\.google(usercontent)?\.com$/.test(url.hostname)) return; // never cache the API
   // Pages: network first (get updates), fall back to the saved copy when offline
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('./index.html', c)); return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('./index.html', c)); return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
